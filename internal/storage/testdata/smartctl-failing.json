@@ -20,7 +20,7 @@
           "type": { "value": 2, "string": "Extended offline" },
           "status": { "value": 121, "string": "Completed: read failure", "passed": false },
           "lifetime_hours": 48190,
-          "lba": { "value": 1902348, "string": "1902348" }
+          "lba": 1902348
         }
       ]
     }

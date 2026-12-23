@@ -3,6 +3,7 @@ package storage
 import (
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/tui-tools/tui-disk/internal/disk"
@@ -78,10 +79,8 @@ type smartctlJSON struct {
 					String string `json:"string"`
 					Passed *bool  `json:"passed"`
 				} `json:"status"`
-				LifetimeHours int `json:"lifetime_hours"`
-				LBA           *struct {
-					String string `json:"string"`
-				} `json:"lba"`
+				LifetimeHours int     `json:"lifetime_hours"`
+				LBA           *uint64 `json:"lba"`
 			} `json:"table"`
 		} `json:"standard"`
 	} `json:"ata_smart_self_test_log"`
@@ -232,7 +231,7 @@ func readSelfTests(parsed smartctlJSON) []disk.SelfTest {
 				test.Passed = *row.Status.Passed
 			}
 			if row.LBA != nil {
-				test.LBA = row.LBA.String
+				test.LBA = strconv.FormatUint(*row.LBA, 10)
 			}
 			out = append(out, test)
 		}
